@@ -10,6 +10,7 @@ import { OfficeSpaceShawBoulevardPage } from '../components/OfficeSpaceShawBoule
 import { OfficeSpaceNearOrtigasPage } from '../components/OfficeSpaceNearOrtigasPage';
 import { OfficeRentalMandaluyongPage } from '../components/OfficeRentalMandaluyongPage';
 import { NotFoundPage } from '../components/NotFoundPage';
+import { normalizeBlogMarkdown } from '../content/blog-content-normalize';
 import {
   SITE_ORIGIN,
   buildBlogPostSEO,
@@ -173,7 +174,8 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
       excerpt: post.excerpt ?? undefined,
       coverImageUrl: post.cover_image_url ?? undefined,
     });
-    const htmlBody = marked.parse(post.content_markdown || '') as string;
+    const markdown = normalizeBlogMarkdown(post.slug, post.content_markdown || '');
+    const htmlBody = marked.parse(markdown) as string;
     const bodyHtml = renderToStaticMarkup(
       <article className="max-w-3xl mx-auto px-6 py-24 prose prose-lg">
         <nav className="not-prose mb-8 text-sm">

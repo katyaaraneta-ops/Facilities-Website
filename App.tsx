@@ -14,6 +14,7 @@ import { LoginPage } from './LoginPage';
 import { AdminDashboard } from './AdminDashboard';
 import { ResetPasswordPage } from './ResetPasswordPage';
 import { SEOHead } from './SEOHead';
+import { normalizeBlogMarkdown } from './content/blog-content-normalize';
 import { buildUnitPageSEO, buildBlogPostSEO, getSEOMetadata, SITE_ORIGIN } from './seo-metadata';
 import { slugifyUnitSegment, isUuidParam } from './unit-slug';
 import { capturePostHog } from './posthogCapture';
@@ -1192,6 +1193,8 @@ const BlogPostPage: React.FC = () => {
     return <Navigate to="/blog" />;
   }
 
+  const bodyMarkdown = normalizeBlogMarkdown(post.slug, post.content_markdown);
+
   const seoData = buildBlogPostSEO({
     slug: post.slug,
     title: post.title,
@@ -1248,7 +1251,7 @@ const BlogPostPage: React.FC = () => {
 
             <div className="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-corporate-900 prose-p:text-corporate-700 prose-p:leading-relaxed prose-a:text-corporate-800 prose-a:underline prose-a:decoration-corporate-300 hover:prose-a:text-corporate-900 prose-strong:text-corporate-900 prose-code:text-corporate-800 prose-code:bg-corporate-50 prose-code:px-1 prose-code:py-0.5 prose-code:rounded">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                {post.content_markdown}
+                {bodyMarkdown}
               </ReactMarkdown>
             </div>
           </article>

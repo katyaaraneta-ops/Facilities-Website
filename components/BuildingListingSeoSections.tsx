@@ -16,7 +16,7 @@ const summitLocationPoints = [
 
 const summitTenantBullets = [
   'Professional services firms and corporate offices that want a Shaw Boulevard, Mandaluyong address.',
-  'Growing teams that need larger floor plates—check each listing for area to confirm fit.',
+  'Growing teams that need more space—check each listing for area and layout to confirm fit.',
   'Admin, support, and regional operations groups that prioritize building-grade infrastructure.',
   'Tenants that can use PEZA-accredited office space where eligibility applies.',
 ];
