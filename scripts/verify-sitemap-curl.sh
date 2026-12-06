@@ -31,9 +31,12 @@ for url in "${URLS[@]}"; do
   body=$(curl -sSL --max-redirs 5 "$test_url")
   canon=$(echo "$body" | grep -oP '(?<=<link rel="canonical" href=")[^"]+' | head -1 || true)
 
-  canon_ok="?"
-  if [[ -n "$canon" ]]; then
-    if [[ "$canon" == "$url" ]]; then canon_ok="yes"; else canon_ok="NO(expected $url got $canon)"; fi
+  if [[ -z "$canon" ]]; then
+    canon_ok="MISSING"
+  elif [[ "$canon" == "$url" ]]; then
+    canon_ok="yes"
+  else
+    canon_ok="NO(expected $url got $canon)"
   fi
 
   slash_issue=""
@@ -41,7 +44,7 @@ for url in "${URLS[@]}"; do
     slash_issue=" TRAILING_SLASH_REDIRECT"
   fi
 
-  if [[ "$final" != "200" ]] || [[ "$canon_ok" == NO* ]] || [[ -n "$slash_issue" ]]; then
+  if [[ "$final" != "200" ]] || [[ "$canon_ok" != "yes" ]] || [[ -n "$slash_issue" ]]; then
     fail=1
     echo "FAIL $test_url -> HTTP $final canon=$canon_ok$slash_issue"
   else

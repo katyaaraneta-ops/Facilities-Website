@@ -1,4 +1,5 @@
-import { buildFaqPageSchema, buildPlaceSchema, buildSchemaGraph } from '../seo-schemas';
+import { buildPlaceSchema, buildSchemaGraph, faqPageEntity } from '../seo-schemas';
+import { facilitiesOrgEntity } from './facilities-org';
 import { MANDALUYONG_SIZES_FAQ_ANSWER } from './inventory-facts.generated';
 import { RENT_RATE_FAQ_ANSWER_MANDALUYONG } from './rent-rates';
 
@@ -28,7 +29,8 @@ export const MANDALUYONG_OFFICE_FAQS: { q: string; a: string }[] = [
 ];
 
 export const MANDALUYONG_OFFICE_SCHEMA = buildSchemaGraph([
-  buildFaqPageSchema(MANDALUYONG_OFFICE_FAQS),
+  facilitiesOrgEntity(),
+  faqPageEntity(MANDALUYONG_OFFICE_FAQS),
   buildPlaceSchema({
     name: 'Summit One Tower',
     streetAddress: '530 Shaw Boulevard',
@@ -45,15 +47,4 @@ export const MANDALUYONG_OFFICE_SCHEMA = buildSchemaGraph([
       'PEZA-accredited commercial and office building on Shaw Boulevard, Mandaluyong — office units for lease through Facilities Inc (see listings for current sizes).',
     telephone: '+639335383815',
   }),
-  {
-    '@type': 'RealEstateAgent',
-    name: 'Facilities, Inc',
-    url: SITE_ORIGIN,
-    telephone: '+639335383815',
-    email: 'mercy.laurenciano@gmail.com',
-    areaServed: {
-      '@type': 'City',
-      name: 'Mandaluyong City',
-    },
-  },
 ]);

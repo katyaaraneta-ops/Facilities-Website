@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { SHAW_BOULEVARD_OFFICE_FAQS } from '../content/shaw-boulevard-faqs';
 import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
@@ -12,20 +13,7 @@ const whyShawBullets = [
   'Strong visibility and accessibility for businesses',
 ];
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'Where can I find office space along Shaw Boulevard?',
-    a: 'Buildings such as Summit One Tower and Facilities Centre offer office spaces along Shaw Boulevard in Mandaluyong.',
-  },
-  {
-    q: 'Is Shaw Boulevard a good location for an office?',
-    a: 'Yes, it provides central access to Ortigas and surrounding business districts, making it suitable for many types of companies.',
-  },
-  {
-    q: 'What types of offices are available along Shaw Boulevard?',
-    a: 'Options range from smaller units for SMEs to larger office spaces in high-rise commercial buildings.',
-  },
-];
+const faqs = SHAW_BOULEVARD_OFFICE_FAQS;
 
 export const OfficeSpaceShawBoulevardPage: React.FC<{ onBackHome: () => void }> = ({ onBackHome }) => {
   useEffect(() => {

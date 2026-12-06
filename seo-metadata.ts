@@ -3,18 +3,27 @@
  * Homepage JSON-LD: RealEstateAgent with logo, image, sameAs, and full PostalAddress.
  */
 
+import { FACILITIES_BUILDING_FAQS, SUMMIT_BUILDING_FAQS } from './content/building-faqs';
+import { facilitiesOrgEntity } from './content/facilities-org';
 import { MANDALUYONG_OFFICE_SCHEMA } from './content/mandaluyong-office-content';
+import { NEAR_ORTIGAS_OFFICE_FAQS } from './content/ortigas-office-faqs';
+import { OFFICE_RENTAL_MANDALUYONG_FAQS } from './content/office-rental-faqs';
+import { SHAW_BOULEVARD_OFFICE_FAQS } from './content/shaw-boulevard-faqs';
 import {
   FACILITIES_CENTRE_LISTING_DESCRIPTION,
   SUMMIT_ONE_LISTING_DESCRIPTION,
 } from './content/inventory-facts.generated';
-import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_META_SNIPPET } from './content/rent-rates';
-import { buildFaqPageSchema } from './seo-schemas';
+import { RENT_RATE_META_SNIPPET } from './content/rent-rates';
+import {
+  buildBlogIndexSchema,
+  buildBlogPostSchema,
+  buildBuildingListingSchema,
+  buildSchemaGraph,
+  buildUnitListingSchema,
+  faqPageEntity,
+} from './seo-schemas';
 
 export const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
-
-/** Interim org logo URL (matches deployed /images/); replace with /logo.png when a dedicated logo asset is added to public/. */
-const HOME_ORG_LOGO_AND_IMAGE = `${SITE_ORIGIN}/images/summit-one-tower.png`;
 
 export interface SEOMetadata {
   title: string;
@@ -44,28 +53,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'RealEstateAgent',
-      name: 'Facilities, Inc',
-      url: SITE_ORIGIN,
-      logo: HOME_ORG_LOGO_AND_IMAGE,
-      image: HOME_ORG_LOGO_AND_IMAGE,
-      description:
-        'Office space for lease in Mandaluyong, Philippines — Facilities, Inc. offers premium office units in Summit One Tower and Facilities Centre along Shaw Boulevard.',
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '23/F Summit One Tower, 530 Shaw Blvd',
-        addressLocality: 'Mandaluyong City',
-        postalCode: '1552',
-        addressRegion: 'Metro Manila',
-        addressCountry: 'PH',
-      },
-      telephone: '+639335383815',
-      email: 'mercy.laurenciano@gmail.com',
-      areaServed: 'Metro Manila',
-      sameAs: [],
-    },
+    schema: buildSchemaGraph([facilitiesOrgEntity()]),
   },
 
   summitOne: {
@@ -82,22 +70,15 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/units/summit-one`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'Place',
+    schema: buildBuildingListingSchema({
+      buildingKey: 'summit-one',
       name: 'Summit One Tower',
+      streetAddress: '530 Shaw Boulevard',
+      url: `${SITE_ORIGIN}/units/summit-one`,
       description:
         'Commercial office tower at 530 Shaw Boulevard, Mandaluyong City — office units for lease through Facilities Inc, near MRT Shaw Station.',
-      url: `${SITE_ORIGIN}/units/summit-one`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '530 Shaw Boulevard',
-        addressLocality: 'Mandaluyong City',
-        addressRegion: 'Metro Manila',
-        addressCountry: 'PH',
-      },
-      telephone: '+639335383815',
-    },
+      faqs: SUMMIT_BUILDING_FAQS,
+    }),
   },
 
   facilitiesCentre: {
@@ -114,23 +95,16 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/units/facilities-centre`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/facilities-centre.png`,
-    schema: {
-      '@context': 'https://schema.org',
-      '@type': 'Place',
+    schema: buildBuildingListingSchema({
+      buildingKey: 'facilities-centre',
       name: 'Facilities Centre',
       alternateName: 'The Facilities Centre',
+      streetAddress: '548 Shaw Boulevard',
+      url: `${SITE_ORIGIN}/units/facilities-centre`,
       description:
         'PEZA-accredited commercial and office building at 548 Shaw Boulevard, Mandaluyong City — office units for lease through Facilities Inc.',
-      url: `${SITE_ORIGIN}/units/facilities-centre`,
-      address: {
-        '@type': 'PostalAddress',
-        streetAddress: '548 Shaw Boulevard',
-        addressLocality: 'Mandaluyong City',
-        addressRegion: 'Metro Manila',
-        addressCountry: 'PH',
-      },
-      telephone: '+639335383815',
-    },
+      faqs: FACILITIES_BUILDING_FAQS,
+    }),
   },
 
   officeSpaceMandaluyong: {
@@ -168,6 +142,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/office-space-shaw-boulevard`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: buildSchemaGraph([facilitiesOrgEntity(), faqPageEntity(SHAW_BOULEVARD_OFFICE_FAQS)]),
   },
 
   officeSpaceNearOrtigas: {
@@ -186,6 +161,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/office-space-near-ortigas`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: buildSchemaGraph([facilitiesOrgEntity(), faqPageEntity(NEAR_ORTIGAS_OFFICE_FAQS)]),
   },
 
   officeRentalMandaluyong: {
@@ -204,19 +180,9 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/office-rental-mandaluyong`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
-    schema: buildFaqPageSchema([
-      {
-        q: 'How much does office rental cost in Mandaluyong?',
-        a: RENT_RATE_FAQ_ANSWER_MANDALUYONG,
-      },
-      {
-        q: 'What factors affect office rent in Mandaluyong?',
-        a: 'Rent depends on building quality, size, lease terms, fit-out, and location within Mandaluyong. Negotiated rates reflect the unit and contract length.',
-      },
-      {
-        q: 'Where can I find office rentals in Mandaluyong?',
-        a: 'You can explore buildings such as Summit One Tower and Facilities Centre for available office units.',
-      },
+    schema: buildSchemaGraph([
+      facilitiesOrgEntity(),
+      faqPageEntity(OFFICE_RENTAL_MANDALUYONG_FAQS),
     ]),
   },
 
@@ -254,6 +220,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     h1: 'Blog',
     canonicalUrl: `${SITE_ORIGIN}/blog`,
     ogType: 'website',
+    schema: buildBlogIndexSchema(),
   },
 };
 
@@ -268,6 +235,7 @@ export interface UnitPageSEOInput {
   building_name: string;
   condition: string;
   status: string;
+  monthly_rent?: number | string | null;
   /** Raw `building` param from React Router — no normalization */
   buildingParam: string;
   /** Human-readable URL segment (`url_slug`), never a legacy UUID */
@@ -280,12 +248,15 @@ export interface BlogPostSEOInput {
   title: string;
   excerpt?: string;
   coverImageUrl?: string;
+  publishedAt?: string | null;
+  updatedAt?: string | null;
 }
 
 export function buildBlogPostSEO(input: BlogPostSEOInput): SEOMetadata {
   const canonicalUrl = `${SITE_ORIGIN}/blog/${input.slug}`;
   const description = input.excerpt || 'Read more on the Facilities Inc blog.';
-  
+  const ogImage = input.coverImageUrl || `${SITE_ORIGIN}/images/summit-one-tower.png`;
+
   return {
     title: `${input.title} | Facilities Inc Blog`,
     description: description.length > 160 ? `${description.slice(0, 157)}…` : description,
@@ -293,7 +264,15 @@ export function buildBlogPostSEO(input: BlogPostSEOInput): SEOMetadata {
     h1: input.title,
     canonicalUrl,
     ogType: 'article',
-    ogImage: input.coverImageUrl || `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    ogImage,
+    schema: buildBlogPostSchema({
+      title: input.title,
+      canonicalUrl,
+      description,
+      imageUrl: ogImage,
+      publishedAt: input.publishedAt,
+      updatedAt: input.updatedAt,
+    }),
   };
 }
 
@@ -332,16 +311,17 @@ export function buildUnitPageSEO(input: UnitPageSEOInput): SEOMetadata {
     `${input.building_name} ${input.unit_number}`,
   ];
 
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'RealEstateListing',
-    name: h1,
-    url: canonicalUrl,
-    offers: {
-      '@type': 'Offer',
-      availability: rented ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-    },
-  };
+  const buildingUrl = `${SITE_ORIGIN}/units/${input.buildingParam}`;
+  const schema = buildUnitListingSchema({
+    canonicalUrl,
+    h1,
+    unitNumber: input.unit_number,
+    areaSqm: input.area,
+    buildingName: input.building_name,
+    buildingUrl,
+    rented,
+    monthlyRent: input.monthly_rent,
+  });
 
   return {
     title,

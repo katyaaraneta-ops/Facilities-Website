@@ -148,6 +148,7 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
       building_name: u.building_name,
       condition: u.condition || '',
       status: u.status || '',
+      monthly_rent: u.price,
       buildingParam: u.building_key,
       unitSlug: u.url_slug,
     });
@@ -162,7 +163,7 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
 
   const { data: posts, error: postsError } = await supabase
     .from('blog_posts')
-    .select('slug, title, excerpt, content_markdown, cover_image_url')
+    .select('slug, title, excerpt, content_markdown, cover_image_url, published_at, updated_at')
     .eq('is_published', true);
   if (postsError) throw postsError;
 
@@ -173,6 +174,8 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
       title: post.title,
       excerpt: post.excerpt ?? undefined,
       coverImageUrl: post.cover_image_url ?? undefined,
+      publishedAt: post.published_at ?? undefined,
+      updatedAt: post.updated_at ?? undefined,
     });
     const markdown = normalizeBlogMarkdown(post.slug, post.content_markdown || '');
     const htmlBody = marked.parse(markdown) as string;

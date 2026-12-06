@@ -1871,6 +1871,7 @@ export default function App() {
       building_name: unit.building_name,
       condition: unit.condition || '',
       status: unit.status || '',
+      monthly_rent: unit.price,
       buildingParam: building,
       unitSlug: unit.url_slug,
     });
