@@ -145,9 +145,9 @@ export const OfficeRentalMandaluyongPage: React.FC<{ onBackHome: () => void }> =
             What types of offices are available
           </h2>
           <p className="text-lg text-corporate-600 leading-relaxed">
-            Office spaces in Mandaluyong range from smaller units for startups and SMEs to larger floor plates for
-            corporate teams. Some buildings also offer PEZA-accredited office space where applicable, which may be
-            relevant for certain business operations.
+            Office spaces in Mandaluyong range from smaller units for startups and SMEs to larger units for corporate
+            teams—see each building page for published sizes. Some buildings also offer PEZA-accredited office space
+            where applicable, which may be relevant for certain business operations.
           </p>
         </section>
 

@@ -1,6 +1,10 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { MANDALUYONG_OFFICE_FAQS } from '../content/mandaluyong-office-content';
+import {
+  FACILITIES_CENTRE_SIZE_RANGE,
+  SUMMIT_ONE_SIZE_RANGE,
+} from '../content/inventory-facts.generated';
 import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
@@ -17,13 +21,13 @@ const unitTypeRows = [
   {
     building: 'Facilities Centre',
     address: '548 Shaw Boulevard, Mandaluyong',
-    sizes: 'Published inventory spans approximately 37 sqm to 858 sqm — small to mid-size formats and larger plates per listings.',
+    sizes: `Published listings approximately ${FACILITIES_CENTRE_SIZE_RANGE.rangeLabel} (${FACILITIES_CENTRE_SIZE_RANGE.unitCount} units on site).`,
     href: '/units/facilities-centre',
   },
   {
     building: 'Summit One Tower',
     address: '530 Shaw Boulevard, Mandaluyong',
-    sizes: 'Larger commercial floor plates; building pages reference sizes from about 766 sqm upward on current listings.',
+    sizes: `Published listings approximately ${SUMMIT_ONE_SIZE_RANGE.rangeLabel} (${SUMMIT_ONE_SIZE_RANGE.unitCount} units on site).`,
     href: '/units/summit-one',
   },
 ];
@@ -101,8 +105,8 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
             <article className="rounded-xl border border-corporate-200 bg-corporate-50/40 p-6 shadow-sm flex flex-col">
               <h3 className="text-xl font-serif text-corporate-900 mb-2">Summit One Tower</h3>
               <p className="text-corporate-600 text-base leading-relaxed flex-1 mb-4">
-                46-storey commercial icon on Shaw Boulevard — larger floor plates for teams that want a flagship Shaw
-                address with building-grade power and connectivity (per homepage copy).
+                46-storey commercial icon on Shaw Boulevard — high-rise offices with building-grade power and connectivity
+                (per homepage copy). See listings for current unit sizes.
               </p>
               <a href="/units/summit-one" className={`${linkClass} text-sm uppercase tracking-wide inline-block`}>
                 View Summit One units →

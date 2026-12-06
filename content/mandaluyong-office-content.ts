@@ -1,4 +1,5 @@
 import { buildFaqPageSchema, buildPlaceSchema, buildSchemaGraph } from '../seo-schemas';
+import { MANDALUYONG_SIZES_FAQ_ANSWER } from './inventory-facts.generated';
 import { RENT_RATE_FAQ_ANSWER_MANDALUYONG } from './rent-rates';
 
 const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
@@ -18,7 +19,7 @@ export const MANDALUYONG_OFFICE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'What office sizes are available in Mandaluyong through Facilities Inc?',
-    a: 'Published inventory includes Facilities Centre units from approximately 37 sqm to 858 sqm (small to mid-size formats and larger plates per listings) and Summit One Tower units with larger floor plates (listings reference sizes from about 766 sqm upward on building pages). Confirm live availability on each building page.',
+    a: MANDALUYONG_SIZES_FAQ_ANSWER,
   },
   {
     q: 'What is included with office space along Shaw Boulevard?',
@@ -41,7 +42,7 @@ export const MANDALUYONG_OFFICE_SCHEMA = buildSchemaGraph([
     streetAddress: '548 Shaw Boulevard',
     url: `${SITE_ORIGIN}/units/facilities-centre`,
     description:
-      'PEZA-accredited commercial and office building on Shaw Boulevard, Mandaluyong — small to mid-size and larger office units for lease through Facilities Inc.',
+      'PEZA-accredited commercial and office building on Shaw Boulevard, Mandaluyong — office units for lease through Facilities Inc (see listings for current sizes).',
     telephone: '+639335383815',
   }),
   {

@@ -4,6 +4,10 @@
  */
 
 import { MANDALUYONG_OFFICE_SCHEMA } from './content/mandaluyong-office-content';
+import {
+  FACILITIES_CENTRE_LISTING_DESCRIPTION,
+  SUMMIT_ONE_LISTING_DESCRIPTION,
+} from './content/inventory-facts.generated';
 import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_META_SNIPPET } from './content/rent-rates';
 import { buildFaqPageSchema } from './seo-schemas';
 
@@ -66,14 +70,13 @@ export const seoMetadata: Record<string, SEOMetadata> = {
 
   summitOne: {
     title: 'Summit One Tower Office for Rent | 530 Shaw Blvd, Mandaluyong',
-    description:
-      'Available office units in Summit One Tower, 530 Shaw Blvd, Mandaluyong. Spaces from 766 sqm. Near MRT Shaw Station. Contact Facilities Inc for a viewing today.',
+    description: SUMMIT_ONE_LISTING_DESCRIPTION,
     keywords: [
       'Summit One Tower office for rent',
       'office space 530 Shaw Boulevard',
-      '766 sqm office Mandaluyong',
       'office near MRT Shaw',
       'commercial space Summit One',
+      'Mandaluyong office units',
     ],
     h1: 'Office Units for Rent in Summit One Tower, Shaw Boulevard',
     canonicalUrl: `${SITE_ORIGIN}/units/summit-one`,
@@ -99,14 +102,12 @@ export const seoMetadata: Record<string, SEOMetadata> = {
 
   facilitiesCentre: {
     title: 'The Facilities Centre | 548 Shaw Blvd Office for Rent, Mandaluyong',
-    description:
-      'Office space for rent at The Facilities Centre, 548 Shaw Boulevard, Mandaluyong City. Published units from 37–858 sqm. Restroom included, 24/7 security, PEZA-accredited building. Inquire with Facilities Inc.',
+    description: FACILITIES_CENTRE_LISTING_DESCRIPTION,
     keywords: [
       'The Facilities Centre',
       'Facilities Centre Shaw Blvd',
       '548 Shaw Blvd Mandaluyong',
       'office space 548 Shaw Boulevard',
-      '37 sqm office Mandaluyong',
       'small office space Mandaluyong',
     ],
     h1: 'The Facilities Centre — Office for Rent at 548 Shaw Boulevard, Mandaluyong',
@@ -296,31 +297,60 @@ export function buildBlogPostSEO(input: BlogPostSEOInput): SEOMetadata {
   };
 }
 
+function unitIsRented(status: string): boolean {
+  return /\brented\b/i.test(status || '');
+}
+
 export function buildUnitPageSEO(input: UnitPageSEOInput): SEOMetadata {
   const canonicalUrl = `${SITE_ORIGIN}/units/${input.buildingParam}/${input.unitSlug}`;
-  const title = `Unit ${input.unit_number} — ${input.area} sqm Office for Rent, ${input.building_name}, Mandaluyong`;
+  const rented = unitIsRented(input.status);
+  const statusLabel = input.status?.trim() || (rented ? 'Rented' : 'Available');
 
-  const featureParts = [input.condition?.trim(), input.status?.trim()].filter(Boolean);
-  const featureClause = featureParts.length ? `${featureParts.join(', ')}. ` : '';
+  const title = rented
+    ? `Unit ${input.unit_number} — ${input.area} sqm Office (Rented) | ${input.building_name}, Mandaluyong`
+    : `Unit ${input.unit_number} — ${input.area} sqm Office for Rent | ${input.building_name}, Mandaluyong`;
 
-  let description = `${input.area} sqm office unit ${input.unit_number} available for rent at ${input.building_name}, Shaw Boulevard, Mandaluyong. ${featureClause}Contact Facilities Inc to schedule a viewing.`;
+  const h1 = rented
+    ? `Unit ${input.unit_number} — ${input.area} sqm at ${input.building_name} (Rented)`
+    : `Unit ${input.unit_number} — ${input.area} sqm Office for Rent, ${input.building_name}, Mandaluyong`;
+
+  const conditionPart = input.condition?.trim() ? `${input.condition.trim()}. ` : '';
+
+  let description = rented
+    ? `Unit ${input.unit_number} (${input.area} sqm) at ${input.building_name}, Shaw Boulevard, Mandaluyong — status: Rented. ${conditionPart}See other units on the building page or contact Facilities Inc.`
+    : `${input.area} sqm office unit ${input.unit_number} available for rent at ${input.building_name}, Shaw Boulevard, Mandaluyong. ${conditionPart}Status: ${statusLabel}. Contact Facilities Inc to schedule a viewing.`;
+
   if (description.length > 160) {
     description = `${description.slice(0, 157).trimEnd()}…`;
   }
 
   const keywords = [
-    `Unit ${input.unit_number} office for rent Mandaluyong`,
+    rented
+      ? `Unit ${input.unit_number} ${input.building_name} Mandaluyong`
+      : `Unit ${input.unit_number} office for rent Mandaluyong`,
     `${input.area} sqm office Shaw Boulevard`,
     `${input.building_name} ${input.unit_number}`,
   ];
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateListing',
+    name: h1,
+    url: canonicalUrl,
+    offers: {
+      '@type': 'Offer',
+      availability: rented ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
+    },
+  };
 
   return {
     title,
     description,
     keywords,
-    h1: title,
+    h1,
     canonicalUrl,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema,
   };
 }
