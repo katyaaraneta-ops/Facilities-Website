@@ -3,6 +3,10 @@
  * Homepage JSON-LD: RealEstateAgent with logo, image, sameAs, and full PostalAddress.
  */
 
+import { MANDALUYONG_OFFICE_SCHEMA } from './content/mandaluyong-office-content';
+import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_META_SNIPPET } from './content/rent-rates';
+import { buildFaqPageSchema } from './seo-schemas';
+
 export const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
 
 /** Interim org logo URL (matches deployed /images/); replace with /logo.png when a dedicated logo asset is added to public/. */
@@ -61,7 +65,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   },
 
   summitOne: {
-    title: 'Summit One Tower Office for Rent | Mandaluyong | FI',
+    title: 'Summit One Tower Office for Rent | 530 Shaw Blvd, Mandaluyong',
     description:
       'Available office units in Summit One Tower, 530 Shaw Blvd, Mandaluyong. Spaces from 766 sqm. Near MRT Shaw Station. Contact Facilities Inc for a viewing today.',
     keywords: [
@@ -75,41 +79,76 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/units/summit-one`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Place',
+      name: 'Summit One Tower',
+      description:
+        'Commercial office tower at 530 Shaw Boulevard, Mandaluyong City — office units for lease through Facilities Inc, near MRT Shaw Station.',
+      url: `${SITE_ORIGIN}/units/summit-one`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '530 Shaw Boulevard',
+        addressLocality: 'Mandaluyong City',
+        addressRegion: 'Metro Manila',
+        addressCountry: 'PH',
+      },
+      telephone: '+639335383815',
+    },
   },
 
   facilitiesCentre: {
-    title: 'Facilities Centre Office for Rent | Shaw Blvd | FI',
+    title: 'The Facilities Centre | 548 Shaw Blvd Office for Rent, Mandaluyong',
     description:
-      'Small to mid-size offices for rent at Facilities Centre, 548 Shaw Blvd, Mandaluyong. 37–858 sqm units available. Restroom included, 24/7 security. Inquire now.',
+      'Office space for rent at The Facilities Centre, 548 Shaw Boulevard, Mandaluyong City. Published units from 37–858 sqm. Restroom included, 24/7 security, PEZA-accredited building. Inquire with Facilities Inc.',
     keywords: [
-      'Facilities Centre office for rent',
+      'The Facilities Centre',
+      'Facilities Centre Shaw Blvd',
+      '548 Shaw Blvd Mandaluyong',
       'office space 548 Shaw Boulevard',
       '37 sqm office Mandaluyong',
-      '858 sqm office for rent',
       'small office space Mandaluyong',
     ],
-    h1: 'Office Units for Rent at Facilities Centre, Shaw Boulevard',
+    h1: 'The Facilities Centre — Office for Rent at 548 Shaw Boulevard, Mandaluyong',
     canonicalUrl: `${SITE_ORIGIN}/units/facilities-centre`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/facilities-centre.png`,
+    schema: {
+      '@context': 'https://schema.org',
+      '@type': 'Place',
+      name: 'Facilities Centre',
+      alternateName: 'The Facilities Centre',
+      description:
+        'PEZA-accredited commercial and office building at 548 Shaw Boulevard, Mandaluyong City — office units for lease through Facilities Inc.',
+      url: `${SITE_ORIGIN}/units/facilities-centre`,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '548 Shaw Boulevard',
+        addressLocality: 'Mandaluyong City',
+        addressRegion: 'Metro Manila',
+        addressCountry: 'PH',
+      },
+      telephone: '+639335383815',
+    },
   },
 
   officeSpaceMandaluyong: {
-    title: 'Office Space for Rent in Mandaluyong | Summit One & Facilities Centre | FI',
+    title: 'Office Space for Rent in Mandaluyong | Shaw Blvd | Facilities Inc',
     description:
-      'Explore office space for rent in Mandaluyong along Shaw Boulevard. Browse Summit One Tower and Facilities Centre listings, location advantages, and leasing context.',
+      `Office space for rent in Mandaluyong along Shaw Boulevard — Summit One Tower & Facilities Centre. ${RENT_RATE_META_SNIPPET} Unit sizes, Ortigas & MRT Shaw access, FAQs.`,
     keywords: [
+      'office spaces in mandaluyong',
       'office space for rent in Mandaluyong',
-      'Mandaluyong office lease',
+      'office space for rent Mandaluyong',
       'Shaw Boulevard office space',
       'Summit One Tower Mandaluyong',
       'Facilities Centre Mandaluyong',
-      'commercial office Mandaluyong City',
     ],
     h1: 'Office Space for Rent in Mandaluyong',
     canonicalUrl: `${SITE_ORIGIN}/office-space-mandaluyong`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: MANDALUYONG_OFFICE_SCHEMA,
   },
 
   officeSpaceShawBoulevard: {
@@ -131,9 +170,9 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   },
 
   officeSpaceNearOrtigas: {
-    title: 'Office Space for Rent Near Ortigas | Facilities Inc',
+    title: 'Premium Office Space Near Ortigas | Mandaluyong / Shaw Blvd | Facilities Inc',
     description:
-      'Explore office space for rent near Ortigas, including buildings in Mandaluyong with convenient access to the Ortigas CBD. View available units and leasing options.',
+      'Office space near Ortigas CBD from Mandaluyong addresses on Shaw Boulevard — Summit One Tower and Facilities Centre. Compare nearby vs inside Ortigas and browse available units.',
     keywords: [
       'office space for rent near Ortigas',
       'office space near Ortigas CBD',
@@ -149,9 +188,9 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   },
 
   officeRentalMandaluyong: {
-    title: 'Office Rental in Mandaluyong | Facilities Inc',
+    title: 'Office Rental in Mandaluyong — Pricing & FAQs | Facilities Inc',
     description:
-      'Explore office rental in Mandaluyong, including pricing, leasing considerations, and available office spaces along Shaw Boulevard. View current units and options.',
+      `Office rental in Mandaluyong — ${RENT_RATE_META_SNIPPET} FAQs on what affects rent; Summit One Tower & Facilities Centre on Shaw Boulevard.`,
     keywords: [
       'office rental Mandaluyong',
       'office rent in Mandaluyong',
@@ -164,6 +203,20 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     canonicalUrl: `${SITE_ORIGIN}/office-rental-mandaluyong`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: buildFaqPageSchema([
+      {
+        q: 'How much does office rental cost in Mandaluyong?',
+        a: RENT_RATE_FAQ_ANSWER_MANDALUYONG,
+      },
+      {
+        q: 'What factors affect office rent in Mandaluyong?',
+        a: 'Rent depends on building quality, size, lease terms, fit-out, and location within Mandaluyong. Negotiated rates reflect the unit and contract length.',
+      },
+      {
+        q: 'Where can I find office rentals in Mandaluyong?',
+        a: 'You can explore buildings such as Summit One Tower and Facilities Centre for available office units.',
+      },
+    ]),
   },
 
   login: {

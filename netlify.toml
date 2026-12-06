@@ -2,7 +2,5 @@
   command = "npm run build"
   publish = "dist"
 
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Auth/admin routes use the SPA shell. Public URLs are prerendered as static HTML;
+# unknown paths fall through to Netlify 404.html (real 404 status).

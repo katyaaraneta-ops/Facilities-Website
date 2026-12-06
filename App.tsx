@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Routes, Route, useNavigate, useParams, Navigate, useLocation } from 'react-router-dom';
+import { NotFoundPage } from './components/NotFoundPage';
 import { Section } from './components/Section';
 import { BuildingListingSeoSections } from './components/BuildingListingSeoSections';
 import { OfficeSpaceMandaluyongPage } from './components/OfficeSpaceMandaluyongPage';
@@ -13,7 +14,7 @@ import { LoginPage } from './LoginPage';
 import { AdminDashboard } from './AdminDashboard';
 import { ResetPasswordPage } from './ResetPasswordPage';
 import { SEOHead } from './SEOHead';
-import { buildUnitPageSEO, buildBlogPostSEO, getSEOMetadata } from './seo-metadata';
+import { buildUnitPageSEO, buildBlogPostSEO, getSEOMetadata, SITE_ORIGIN } from './seo-metadata';
 import { slugifyUnitSegment, isUuidParam } from './unit-slug';
 import { capturePostHog } from './posthogCapture';
 import ReactMarkdown from 'react-markdown';
@@ -1796,7 +1797,10 @@ export default function App() {
 
   const ListingPageWrapper = () => {
     const { building } = useParams<{ building: string }>();
-    const buildingKey = building || 'summit-one';
+    const buildingKey = building || '';
+    if (buildingKey !== 'summit-one' && buildingKey !== 'facilities-centre') {
+      return <NotFoundPage />;
+    }
     const propertyName = buildingKeyToName[buildingKey] || 'Units';
     const listingSeo =
       buildingKey === 'facilities-centre'
@@ -1808,7 +1812,7 @@ export default function App() {
         <ListingPage
           propertyName={propertyName}
           pageH1={listingSeo.h1}
-          buildingKey={buildingKey === 'facilities-centre' ? 'facilities-centre' : 'summit-one'}
+          buildingKey={buildingKey}
           units={getProcessedUnits(buildingKey)}
           onBack={() => navigate('/')}
           onUnitClick={async (u) => {
@@ -1855,8 +1859,8 @@ export default function App() {
       }
     }, [building, unitRef, unit?.id, unit?.url_slug, navigate]);
 
-    if (!building || !unitRef) return <Navigate to="/" />;
-    if (!unit) return <Navigate to="/" />;
+    if (!building || !unitRef) return <NotFoundPage />;
+    if (!unit) return <NotFoundPage />;
 
     const unitSeo = buildUnitPageSEO({
       unit_number: unit.unit_number,
@@ -2046,7 +2050,21 @@ export default function App() {
             }
           />
           <Route path="/blog/:slug" element={<BlogPostPage />} />
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route
+            path="*"
+            element={
+              <>
+                <SEOHead
+                  {...getSEOMetadata('home')}
+                  title="Page not found | Facilities Inc"
+                  description="The page you requested was not found on Facilities Inc."
+                  canonicalUrl={`${SITE_ORIGIN}/404`}
+                  robots="noindex,nofollow"
+                />
+                <NotFoundPage />
+              </>
+            }
+          />
         </Routes>
       </main>
 
