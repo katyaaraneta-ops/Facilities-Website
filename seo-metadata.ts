@@ -4,6 +4,7 @@
  */
 
 import { MANDALUYONG_OFFICE_SCHEMA } from './content/mandaluyong-office-content';
+import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_META_SNIPPET } from './content/rent-rates';
 import { buildFaqPageSchema } from './seo-schemas';
 
 export const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
@@ -134,7 +135,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   officeSpaceMandaluyong: {
     title: 'Office Space for Rent in Mandaluyong | Shaw Blvd | Facilities Inc',
     description:
-      'Office space for rent in Mandaluyong along Shaw Boulevard — Summit One Tower (530 Shaw Blvd) and Facilities Centre (548 Shaw Blvd). Unit sizes, access to Ortigas & MRT Shaw, and FAQs. Enquire for a viewing.',
+      `Office space for rent in Mandaluyong along Shaw Boulevard — Summit One Tower & Facilities Centre. ${RENT_RATE_META_SNIPPET} Unit sizes, Ortigas & MRT Shaw access, FAQs.`,
     keywords: [
       'office spaces in mandaluyong',
       'office space for rent in Mandaluyong',
@@ -189,7 +190,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   officeRentalMandaluyong: {
     title: 'Office Rental in Mandaluyong — Pricing & FAQs | Facilities Inc',
     description:
-      'Office rental in Mandaluyong: typical rates (published inventory often from ~₱500/sqm/month), what affects rent, and FAQs. Shaw Boulevard buildings Summit One Tower and Facilities Centre.',
+      `Office rental in Mandaluyong — ${RENT_RATE_META_SNIPPET} FAQs on what affects rent; Summit One Tower & Facilities Centre on Shaw Boulevard.`,
     keywords: [
       'office rental Mandaluyong',
       'office rent in Mandaluyong',
@@ -205,11 +206,11 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     schema: buildFaqPageSchema([
       {
         q: 'How much does office rental cost in Mandaluyong?',
-        a: 'Rental rates vary by building and size, but typically fall within mid-range Metro Manila pricing, often starting around ₱500 per square meter per month.',
+        a: RENT_RATE_FAQ_ANSWER_MANDALUYONG,
       },
       {
         q: 'What factors affect office rent in Mandaluyong?',
-        a: 'Rent depends on building quality, size, lease terms, and location within Mandaluyong.',
+        a: 'Rent depends on building quality, size, lease terms, fit-out, and location within Mandaluyong. Negotiated rates reflect the unit and contract length.',
       },
       {
         q: 'Where can I find office rentals in Mandaluyong?',

@@ -1,4 +1,5 @@
 import React from 'react';
+import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 export type BuildingListingKey = 'summit-one' | 'facilities-centre';
 
@@ -34,8 +35,7 @@ const facilitiesTenantBullets = [
   'Companies that can use PEZA-accredited office space where eligibility applies.',
 ];
 
-const pricingContextParagraph =
-  'Office space in this part of Metro Manila can vary significantly depending on building grade, fit-out, floor size, and lease terms. The unit cards above show asking figures from our current inventory where we publish them. For exact availability, out-of-band options, and formal quotations, enquire directly through a unit page or the site contact section.';
+const pricingContextParagraph = `${RENT_RATE_GUIDANCE} Unit cards above show asking figures from current inventory where published. For formal quotations, enquire through a unit page or the site contact section.`;
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';

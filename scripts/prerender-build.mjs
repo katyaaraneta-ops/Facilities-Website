@@ -1,7 +1,7 @@
 /**
  * Post-build prerender: writes per-route HTML under dist/ with unique head + body for crawlers.
  */
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, statSync, unlinkSync, rmdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -89,15 +89,40 @@ function injectPrerender(html, { seo, bodyHtml, robots }) {
   return out;
 }
 
+/**
+ * Netlify Pretty URLs: `path/to/page.html` is served at `/path/to/page` (no trailing slash).
+ * Avoid `path/index.html`, which tends to redirect `/path` → `/path/`.
+ */
 function writeRouteHtml(routePath, html) {
   if (routePath === '/') {
     writeFileSync(templatePath, html, 'utf8');
     return;
   }
-  const clean = routePath.replace(/^\//, '');
-  const fileDir = join(distDir, clean);
-  mkdirSync(fileDir, { recursive: true });
-  writeFileSync(join(fileDir, 'index.html'), html, 'utf8');
+  const clean = routePath.replace(/^\//, '').replace(/\/$/, '');
+  const outFile = join(distDir, `${clean}.html`);
+  mkdirSync(dirname(outFile), { recursive: true });
+  writeFileSync(outFile, html, 'utf8');
+}
+
+/** Remove legacy nested index.html prerender dirs (not root index.html). */
+function removeLegacyIndexHtmlDirs(dir) {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (name === 'assets' || name === 'images') continue;
+    const st = statSync(full);
+    if (st.isDirectory()) {
+      removeLegacyIndexHtmlDirs(full);
+      const indexPath = join(full, 'index.html');
+      if (existsSync(indexPath)) {
+        unlinkSync(indexPath);
+        try {
+          rmdirSync(full);
+        } catch {
+          /* directory not empty */
+        }
+      }
+    }
+  }
 }
 
 async function main() {
@@ -126,7 +151,9 @@ async function main() {
     console.warn('prerender-build: no 404 shell route');
   }
 
-  console.log(`Prerendered ${routes.length} routes into ${distDir}`);
+  removeLegacyIndexHtmlDirs(distDir);
+
+  console.log(`Prerendered ${routes.length} routes into ${distDir} (flat .html paths)`);
 }
 
 main().catch((err) => {

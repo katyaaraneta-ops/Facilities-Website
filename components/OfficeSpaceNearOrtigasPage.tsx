@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';
@@ -110,9 +111,8 @@ export const OfficeSpaceNearOrtigasPage: React.FC<{ onBackHome: () => void }> = 
             Office rent context
           </h2>
           <p className="text-lg text-corporate-600 leading-relaxed">
-            Office rental rates near Ortigas vary depending on building grade, location, and lease terms. As a general
-            guide, office space in nearby areas such as Mandaluyong may range from approximately ₱600 to ₱1,200 per square
-            meter per month. For exact availability and pricing, explore the buildings listed above or enquire directly.
+            For Mandaluyong addresses near Ortigas (such as our Shaw Boulevard buildings), {RENT_RATE_GUIDANCE} For exact
+            availability and pricing, explore the buildings listed above or enquire directly.
           </p>
         </section>
 

@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';
@@ -15,7 +16,7 @@ const whatAffectsRentBullets = [
 const faqs: { q: string; a: string }[] = [
   {
     q: 'How much does office rental cost in Mandaluyong?',
-    a: 'Rental rates vary by building and size, but typically fall within mid-range Metro Manila pricing, often starting around ₱500 per square meter per month.',
+    a: RENT_RATE_FAQ_ANSWER_MANDALUYONG,
   },
   {
     q: 'What factors affect office rent in Mandaluyong?',
@@ -102,10 +103,9 @@ export const OfficeRentalMandaluyongPage: React.FC<{ onBackHome: () => void }> =
             Office rent prices in Mandaluyong
           </h2>
           <p className="text-lg text-corporate-600 leading-relaxed">
-            Office rental rates in Mandaluyong vary depending on building grade, floor area, location, and lease terms.
-            As a general guide, the cost of office space in this area may range from approximately ₱600 to ₱1,200 per
-            square meter per month. To estimate your monthly budget, consider fit-out readiness, contract length, and
-            inclusions such as association dues or operating hours—these can meaningfully change the effective rate.
+            {RENT_RATE_GUIDANCE} To estimate your monthly budget, use published asking figures on unit cards where
+            available, and factor in fit-out readiness, contract length, and inclusions such as association dues — these
+            can change the effective rate.
           </p>
         </section>
 

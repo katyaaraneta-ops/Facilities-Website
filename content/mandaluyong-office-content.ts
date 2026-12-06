@@ -1,4 +1,5 @@
 import { buildFaqPageSchema, buildPlaceSchema, buildSchemaGraph } from '../seo-schemas';
+import { RENT_RATE_FAQ_ANSWER_MANDALUYONG } from './rent-rates';
 
 const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
 
@@ -13,7 +14,7 @@ export const MANDALUYONG_OFFICE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much does office space cost in Mandaluyong?',
-    a: 'Rates depend on building, floor area, fit-out, and lease terms. Our office rental guide for Mandaluyong notes that published inventory often starts around ₱500 per square meter per month, with wider ranges for grade and size. See the office rental in Mandaluyong page for pricing FAQs.',
+    a: `${RENT_RATE_FAQ_ANSWER_MANDALUYONG} See the office rental in Mandaluyong page for more pricing FAQs.`,
   },
   {
     q: 'What office sizes are available in Mandaluyong through Facilities Inc?',

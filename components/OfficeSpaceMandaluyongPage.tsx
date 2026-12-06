@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { MANDALUYONG_OFFICE_FAQS } from '../content/mandaluyong-office-content';
+import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';
@@ -212,13 +213,12 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
             Office rent context
           </h2>
           <p className="text-lg text-corporate-600 leading-relaxed">
-            Office rental rates in Mandaluyong vary by building grade, floor area, and lease terms. As a general guide,
-            office space in this corridor may fall in a mid-range Metro Manila band; our{' '}
+            {RENT_RATE_GUIDANCE} Our{' '}
             <a href="/office-rental-mandaluyong" className={linkClass}>
               office rental in Mandaluyong
             </a>{' '}
-            page covers published starting rates and pricing FAQs. For exact availability and quotations, explore building
-            listings or enquire directly.
+            page expands on pricing FAQs. For exact availability and quotations, explore building listings or enquire
+            directly.
           </p>
         </section>
 
