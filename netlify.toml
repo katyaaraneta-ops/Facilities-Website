@@ -1,6 +1,20 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Production + Deploy Previews: same pipeline as local `npm ci && npm run build`.
+# Steps (package.json "build"): generate-sitemap → generate-inventory-facts → vite build → prerender-build.mjs
+# Routing: public/_redirects (admin/login SPA shell only). Prerendered 404.html + flat *.html — no global /* → index.html.
+
 [build]
-  command = "npm run build"
+  command = "npm ci && npm run build"
   publish = "dist"
 
-# Auth/admin routes use the SPA shell. Public URLs are prerendered as static HTML;
-# unknown paths fall through to Netlify 404.html (real 404 status).
+[build.environment]
+  NODE_VERSION = "22"
+  # Netlify otherwise runs `npm install` before `command`; we use npm ci for reproducible installs.
+  SKIP_DEPENDENCY_INSTALL = "true"
+
+[context.production]
+  command = "npm ci && npm run build"
+
+[context.deploy-preview]
+  command = "npm ci && npm run build"
