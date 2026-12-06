@@ -53,7 +53,9 @@ export const OfficeSpaceNearOrtigasPage: React.FC<{ onBackHome: () => void }> = 
             including Shaw Boulevard locations and nearby areas that offer practical access to the Ortigas CBD.
           </p>
           <p className="text-lg text-corporate-600 leading-relaxed mt-6">
-            For a broader view of office space options, see our{' '}
+            Our buildings are in <strong className="font-medium text-corporate-800">Mandaluyong on Shaw Boulevard</strong>,
+            not inside the Ortigas CBD — a common choice for teams that want Ortigas access with more flexible rental
+            positioning. For a broader Mandaluyong overview, see{' '}
             <a href="/office-space-mandaluyong" className={linkClass}>
               office space in Mandaluyong
             </a>

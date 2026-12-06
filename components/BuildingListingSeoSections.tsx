@@ -45,8 +45,8 @@ export const BuildingListingSeoSections: React.FC<BuildingListingSeoSectionsProp
   const otherBuildingHref = isSummit ? '/units/facilities-centre' : '/units/summit-one';
 
   const heading = isSummit
-    ? 'Office Space for Rent in Mandaluyong – Summit One'
-    : 'Office Space for Rent in Mandaluyong – Facilities Centre';
+    ? 'Office Space for Rent in Mandaluyong – Summit One Tower'
+    : 'The Facilities Centre — Office Space at 548 Shaw Boulevard';
 
   const introLead = isSummit
     ? 'Summit One is a commercial office building in Mandaluyong, ideal for companies looking for accessible office space near Ortigas and Makati. This page helps you understand the building’s location, office suitability, and leasing context for teams looking to operate in Metro Manila.'
