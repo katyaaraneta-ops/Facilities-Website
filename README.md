@@ -18,3 +18,7 @@ View your app in AI Studio: https://ai.studio/apps/drive/1-3uOzr0HEOURddnKxt0gnU
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Analytics (GA4)
+
+Custom conversion events for leasing inquiries are documented in [docs/GA4_EVENTS.md](docs/GA4_EVENTS.md) (`generate_lead`, `contact_click`).

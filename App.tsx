@@ -17,6 +17,7 @@ import { SEOHead } from './SEOHead';
 import { normalizeBlogMarkdown } from './content/blog-content-normalize';
 import { buildUnitPageSEO, buildBlogPostSEO, getSEOMetadata, SITE_ORIGIN } from './seo-metadata';
 import { slugifyUnitSegment, isUuidParam } from './unit-slug';
+import { initGa4ContactClickTracking, trackContactClick, trackGenerateLead } from './analytics/ga4';
 import { capturePostHog } from './posthogCapture';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
@@ -166,6 +167,11 @@ const LeadInquiryModal: React.FC<{
           building: unit.building_name,
           inquiry_type: 'unit_specific',
           source: 'unit_detail_modal',
+        });
+        trackGenerateLead({
+          form_name: 'unit_inquiry_modal',
+          unit: unit.unit_number,
+          building: unit.building_key ?? unit.building_name,
         });
         setIsSuccess(true);
       }
@@ -929,6 +935,7 @@ const UnitDetailPage: React.FC<{
       unit_number: unit.unit_number,
       building: unit.building_name
     });
+    trackContactClick('phone');
     window.location.href = "tel:+639335383815";
   };
 
@@ -1500,6 +1507,7 @@ const Contact: React.FC<{ onOpenLegal: () => void }> = ({ onOpenLegal }) => {
           inquiry_type: 'general',
           source: 'contact_section',
         });
+        trackGenerateLead({ form_name: 'homepage_contact' });
         alert('Message Sent!');
         setFormData({ name: '', email: '', phone: '', message: '' });
         setIsAgreed(false);
@@ -1692,6 +1700,10 @@ export default function App() {
     if (error) console.error("Database Error:", error);
     else setLiveUnits(data || []);
     setLoading(false);
+  }, []);
+
+  useEffect(() => {
+    return initGa4ContactClickTracking();
   }, []);
 
   useEffect(() => {
