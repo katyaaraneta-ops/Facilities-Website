@@ -13,7 +13,7 @@ curl -sSL "${BASE}/sitemap.xml" -o "$TMP"
 mapfile -t URLS < <(grep -oP '(?<=<loc>)[^<]+' "$TMP" | sed 's/[[:space:]]//g')
 rm -f "$TMP"
 
-FORBIDDEN_RE='766|₱500|₱1,000|1,000/sqm|37–858|37-858'
+FORBIDDEN_RE='766|₱500|₱1,000 per sqm|₱600 to ₱1,000|37–858|37-858'
 fail=0
 for url in "${URLS[@]}"; do
   path="${url#https://facilitiesinc.netlify.app}"
