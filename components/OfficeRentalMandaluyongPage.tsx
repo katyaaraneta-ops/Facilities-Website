@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { RENT_RATE_FAQ_ANSWER_MANDALUYONG, RENT_RATE_GUIDANCE } from '../content/rent-rates';
+import { OFFICE_RENTAL_MANDALUYONG_FAQS } from '../content/office-rental-faqs';
+import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';
@@ -13,20 +14,7 @@ const whatAffectsRentBullets = [
   'Accessibility and proximity to major business districts',
 ];
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'How much does office rental cost in Mandaluyong?',
-    a: RENT_RATE_FAQ_ANSWER_MANDALUYONG,
-  },
-  {
-    q: 'What factors affect office rent in Mandaluyong?',
-    a: 'Rent depends on building quality, size, lease terms, and location within Mandaluyong.',
-  },
-  {
-    q: 'Where can I find office rentals in Mandaluyong?',
-    a: 'You can explore buildings such as Summit One Tower and Facilities Centre for available office units.',
-  },
-];
+const faqs = OFFICE_RENTAL_MANDALUYONG_FAQS;
 
 export const OfficeRentalMandaluyongPage: React.FC<{ onBackHome: () => void }> = ({ onBackHome }) => {
   useEffect(() => {

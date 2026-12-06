@@ -8,7 +8,8 @@
     "build": "npm run generate-sitemap && npm run generate-inventory-facts && vite build && npx tsx scripts/prerender-build.mjs",
     "preview": "vite preview",
     "generate-sitemap": "node scripts/generate-sitemap.mjs",
-    "generate-inventory-facts": "node scripts/generate-inventory-facts.mjs"
+    "generate-inventory-facts": "node scripts/generate-inventory-facts.mjs",
+    "validate-structured-data": "node scripts/validate-structured-data.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.48.1",

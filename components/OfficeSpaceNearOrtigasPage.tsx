@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import { NEAR_ORTIGAS_OFFICE_FAQS } from '../content/ortigas-office-faqs';
 import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
@@ -12,20 +13,7 @@ const whyNearOrtigasBullets = [
   'Flexible options for SMEs, corporate teams, and support offices',
 ];
 
-const faqs: { q: string; a: string }[] = [
-  {
-    q: 'Where can I find office space near Ortigas?',
-    a: 'You can explore buildings such as Summit One Tower and Facilities Centre, which offer office spaces within close proximity to the Ortigas business district.',
-  },
-  {
-    q: 'Is it better to rent inside Ortigas or nearby?',
-    a: 'Many companies choose nearby areas like Mandaluyong to balance accessibility and rental cost while staying close to Ortigas.',
-  },
-  {
-    q: 'How much does office space near Ortigas cost?',
-    a: 'Rental rates vary depending on the building and size, but nearby areas generally offer competitive pricing compared to core CBD locations.',
-  },
-];
+const faqs = NEAR_ORTIGAS_OFFICE_FAQS;
 
 export const OfficeSpaceNearOrtigasPage: React.FC<{ onBackHome: () => void }> = ({ onBackHome }) => {
   useEffect(() => {
