@@ -9,6 +9,7 @@ import { MANDALUYONG_OFFICE_SCHEMA } from './content/mandaluyong-office-content'
 import { NEAR_ORTIGAS_OFFICE_FAQS } from './content/ortigas-office-faqs';
 import { OFFICE_RENTAL_MANDALUYONG_FAQS } from './content/office-rental-faqs';
 import { SHAW_BOULEVARD_OFFICE_FAQS } from './content/shaw-boulevard-faqs';
+import { SHAW_BOULEVARD_BUILDINGS_FAQS } from './content/shaw-boulevard-buildings-faqs';
 import {
   FACILITIES_CENTRE_LISTING_DESCRIPTION,
   SUMMIT_ONE_LISTING_DESCRIPTION,
@@ -143,6 +144,27 @@ export const seoMetadata: Record<string, SEOMetadata> = {
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
     schema: buildSchemaGraph([facilitiesOrgEntity(), faqPageEntity(SHAW_BOULEVARD_OFFICE_FAQS)]),
+  },
+
+  shawBoulevardOfficeBuildings: {
+    title: 'Shaw Boulevard Office Buildings Guide | Facilities Inc',
+    description:
+      'Sourced guide to Shaw Boulevard office buildings in Mandaluyong: WCC, Cityland Shaw Tower, One Shang Central, Sun Plaza, plus Facilities Centre and Summit One.',
+    keywords: [
+      'Shaw Boulevard office buildings',
+      'Worldwide Corporate Center',
+      'Cityland Shaw Tower',
+      'One Shang Central',
+      'Sun Plaza Mandaluyong',
+      'Summit One Tower',
+      'Facilities Centre',
+      'office buildings Mandaluyong',
+    ],
+    h1: 'Shaw Boulevard office buildings: a tenant\'s guide',
+    canonicalUrl: `${SITE_ORIGIN}/shaw-boulevard-office-buildings`,
+    ogType: 'website',
+    ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
+    schema: buildSchemaGraph([facilitiesOrgEntity(), faqPageEntity(SHAW_BOULEVARD_BUILDINGS_FAQS)]),
   },
 
   officeSpaceNearOrtigas: {

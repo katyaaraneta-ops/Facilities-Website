@@ -134,6 +134,7 @@ async function main() {
     { loc: `${SITE_ORIGIN}/units/facilities-centre`, priority: '0.9', changefreq: 'weekly', lastmod: today },
     { loc: `${SITE_ORIGIN}/office-space-mandaluyong`, priority: '0.85', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_ORIGIN}/office-space-shaw-boulevard`, priority: '0.85', changefreq: 'monthly', lastmod: today },
+    { loc: `${SITE_ORIGIN}/shaw-boulevard-office-buildings`, priority: '0.85', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_ORIGIN}/office-space-near-ortigas`, priority: '0.85', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_ORIGIN}/office-rental-mandaluyong`, priority: '0.85', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE_ORIGIN}/blog`, priority: '0.8', changefreq: 'weekly', lastmod: today },
