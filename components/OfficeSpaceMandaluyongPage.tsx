@@ -2,13 +2,25 @@ import React, { useEffect } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { MANDALUYONG_OFFICE_FAQS } from '../content/mandaluyong-office-content';
 import {
+  FACILITIES_CENTRE_INVENTORY_SUMMARY,
   FACILITIES_CENTRE_SIZE_RANGE,
+  MANDALUYONG_ALL_PUBLISHED_SIZE_RANGE,
+  MANDALUYONG_AVAILABLE_SIZE_RANGE,
+  MANDALUYONG_INVENTORY_DATE_LABEL,
+  MANDALUYONG_INVENTORY_UNITS,
+  SUMMIT_ONE_INVENTORY_SUMMARY,
   SUMMIT_ONE_SIZE_RANGE,
 } from '../content/inventory-facts.generated';
 import { RENT_RATE_GUIDANCE } from '../content/rent-rates';
 
 const linkClass =
   'text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4 hover:decoration-corporate-900';
+
+/**
+ * Open questions (Katya / SEO brief 2026-12-06 §13) — not on this page until confirmed:
+ * all-in monthly cost tables, association dues, parking fees, move-in terms
+ * (advance, deposit, post-dated checks), VAT treatment, Summit One unit 105 at ₱1,500/sqm.
+ */
 
 const whyMandaluyongBullets = [
   'Central location between Ortigas and Makati',
@@ -21,13 +33,13 @@ const unitTypeRows = [
   {
     building: 'Facilities Centre',
     address: '548 Shaw Boulevard, Mandaluyong',
-    sizes: `Published listings approximately ${FACILITIES_CENTRE_SIZE_RANGE.rangeLabel} (${FACILITIES_CENTRE_SIZE_RANGE.unitCount} units on site).`,
+    sizes: FACILITIES_CENTRE_INVENTORY_SUMMARY.summaryLine,
     href: '/units/facilities-centre',
   },
   {
     building: 'Summit One Tower',
     address: '530 Shaw Boulevard, Mandaluyong',
-    sizes: `Published listings approximately ${SUMMIT_ONE_SIZE_RANGE.rangeLabel} (${SUMMIT_ONE_SIZE_RANGE.unitCount} units on site).`,
+    sizes: SUMMIT_ONE_INVENTORY_SUMMARY.summaryLine,
     href: '/units/summit-one',
   },
 ];
@@ -38,6 +50,16 @@ const inclusionBullets = [
   'Building-grade infrastructure including parking and security context described on the homepage',
   'Monthly rent, association dues, and handover condition (e.g. Bare) shown per unit — enquire for formal quotations',
 ];
+
+function statusBadgeClass(status: string): string {
+  if (status.toLowerCase() === 'available') {
+    return 'inline-block rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide';
+  }
+  if (status.toLowerCase() === 'rented') {
+    return 'inline-block rounded-full bg-corporate-100 text-corporate-600 border border-corporate-200 px-2 py-0.5 text-xs font-semibold uppercase tracking-wide';
+  }
+  return 'inline-block rounded-full bg-corporate-50 text-corporate-700 border border-corporate-200 px-2 py-0.5 text-xs font-semibold';
+}
 
 export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = ({ onBackHome }) => {
   useEffect(() => {
@@ -60,12 +82,121 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
           <h1 className="text-4xl md:text-5xl font-serif text-corporate-900 leading-tight mb-6">
             Office Space for Rent in Mandaluyong
           </h1>
-          <p className="text-lg text-corporate-600 leading-relaxed">
+          <p className="text-lg text-corporate-600 leading-relaxed mb-6">
             Mandaluyong is a central business location in Metro Manila, with Shaw Boulevard linking Ortigas, EDSA, and
             wider Metro Manila routes. Facilities Inc leases office units in Summit One Tower and Facilities Centre on
             Shaw Boulevard — use this page to compare buildings, sizes, and access before you shortlist a viewing.
           </p>
+
+          <div
+            className="rounded-xl border border-corporate-200 bg-corporate-50/60 p-6 space-y-3"
+            role="region"
+            aria-labelledby="quick-answer-rent-heading"
+          >
+            <h2 id="quick-answer-rent-heading" className="text-lg font-serif text-corporate-900">
+              How much is office space for rent in Mandaluyong?
+            </h2>
+            <p className="text-base text-corporate-600 leading-relaxed">
+              Facilities Inc leases offices in Summit One Tower (530 Shaw Blvd) and The Facilities Centre (548 Shaw
+              Blvd) on Shaw Boulevard, Mandaluyong. {RENT_RATE_GUIDANCE} At ₱600 per sqm, a 100 sqm office is about
+              ₱60,000 a month in base rent, before association dues and parking. Published units on this site span{' '}
+              {MANDALUYONG_ALL_PUBLISHED_SIZE_RANGE.rangeLabel}; units marked Available now run from{' '}
+              {MANDALUYONG_AVAILABLE_SIZE_RANGE.rangeLabel}. See the units table below for each unit&apos;s size and
+              status (rented units stay listed as Rented).
+            </p>
+          </div>
         </div>
+
+        <section className="space-y-6" aria-labelledby="units-and-sizes-heading">
+          <h2
+            id="units-and-sizes-heading"
+            className="text-2xl md:text-3xl font-serif text-corporate-900 border-b border-corporate-200 pb-4"
+          >
+            Units and sizes (updated {MANDALUYONG_INVENTORY_DATE_LABEL})
+          </h2>
+          <p className="text-lg text-corporate-600 leading-relaxed">
+            Every published unit below is listed with its net size and current status. Rented units remain visible so you
+            can see the full size range at each building; open a unit page for photos and asking rent where published.
+          </p>
+          <ul className="text-base text-corporate-600 space-y-2">
+            <li>
+              <strong className="text-corporate-900">Summit One Tower</strong> — {SUMMIT_ONE_INVENTORY_SUMMARY.summaryLine}
+              .{' '}
+              <a href="/units/summit-one" className={linkClass}>
+                Building page
+              </a>
+            </li>
+            <li>
+              <strong className="text-corporate-900">Facilities Centre</strong> —{' '}
+              {FACILITIES_CENTRE_INVENTORY_SUMMARY.summaryLine}.{' '}
+              <a href="/units/facilities-centre" className={linkClass}>
+                Building page
+              </a>
+            </li>
+          </ul>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm text-corporate-600 border border-corporate-200">
+              <thead>
+                <tr className="bg-corporate-50 text-corporate-900 text-xs uppercase tracking-wide">
+                  <th className="p-3 border-b border-corporate-200">Building</th>
+                  <th className="p-3 border-b border-corporate-200">Unit</th>
+                  <th className="p-3 border-b border-corporate-200">Floor</th>
+                  <th className="p-3 border-b border-corporate-200">Net size</th>
+                  <th className="p-3 border-b border-corporate-200">Status</th>
+                  <th className="p-3 border-b border-corporate-200">Unit page</th>
+                </tr>
+              </thead>
+              <tbody>
+                {MANDALUYONG_INVENTORY_UNITS.map((row) => (
+                  <tr key={`${row.buildingKey}-${row.unitNumber}`} className="border-b border-corporate-100">
+                    <td className="p-3 font-medium text-corporate-900">{row.buildingName}</td>
+                    <td className="p-3">{row.unitNumber}</td>
+                    <td className="p-3">{row.floorLabel && row.floorLabel !== 'Uncategorized' ? row.floorLabel : '—'}</td>
+                    <td className="p-3 whitespace-nowrap">{row.netAreaDisplay}</td>
+                    <td className="p-3">
+                      <span className={statusBadgeClass(row.status)}>{row.status}</span>
+                    </td>
+                    <td className="p-3">
+                      <a href={row.unitPagePath} className={linkClass}>
+                        View unit
+                      </a>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="text-sm text-corporate-500">
+            Inventory figures are refreshed when the site is built from Facilities Inc&apos;s live unit listings (
+            {SUMMIT_ONE_SIZE_RANGE.unitCount} Summit One + {FACILITIES_CENTRE_SIZE_RANGE.unitCount} Facilities Centre
+            units with contract length on file). Availability changes when leasing updates a unit in the admin dashboard.
+          </p>
+        </section>
+
+        <section className="space-y-4" aria-labelledby="how-to-view-heading">
+          <h2
+            id="how-to-view-heading"
+            className="text-2xl md:text-3xl font-serif text-corporate-900 border-b border-corporate-200 pb-4"
+          >
+            How to view a unit
+          </h2>
+          <p className="text-lg text-corporate-600 leading-relaxed">
+            Pick an Available unit in the table above or browse{' '}
+            <a href="/units/summit-one" className={linkClass}>
+              Summit One
+            </a>{' '}
+            and{' '}
+            <a href="/units/facilities-centre" className={linkClass}>
+              Facilities Centre
+            </a>{' '}
+            listings for photos and specs. To schedule an ocular inspection or get a quotation, contact our leasing team
+            through the site — use the buttons below or the{' '}
+            <a href="/#contact" className={linkClass}>
+              contact section
+            </a>{' '}
+            on the homepage (phone, email, or WhatsApp).
+          </p>
+        </section>
 
         <section className="space-y-4" aria-labelledby="location-access-heading">
           <h2
@@ -106,7 +237,7 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
               <h3 className="text-xl font-serif text-corporate-900 mb-2">Summit One Tower</h3>
               <p className="text-corporate-600 text-base leading-relaxed flex-1 mb-4">
                 46-storey commercial icon on Shaw Boulevard — high-rise offices with building-grade power and connectivity
-                (per homepage copy). See listings for current unit sizes.
+                (per homepage copy). {SUMMIT_ONE_INVENTORY_SUMMARY.summaryLine}.
               </p>
               <a href="/units/summit-one" className={`${linkClass} text-sm uppercase tracking-wide inline-block`}>
                 View Summit One units →
@@ -116,7 +247,7 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
               <h3 className="text-xl font-serif text-corporate-900 mb-2">Facilities Centre</h3>
               <p className="text-corporate-600 text-base leading-relaxed flex-1 mb-4">
                 PEZA-accredited hub at 548 Shaw Blvd with flexible sizes — practical for SMEs and teams that want Shaw
-                frontage, parking, and security (per site copy).
+                frontage, parking, and security (per site copy). {FACILITIES_CENTRE_INVENTORY_SUMMARY.summaryLine}.
               </p>
               <a href="/units/facilities-centre" className={`${linkClass} text-sm uppercase tracking-wide inline-block`}>
                 View Facilities Centre units →
@@ -138,7 +269,7 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
                 <tr className="bg-corporate-50 text-corporate-900 text-sm uppercase tracking-wide">
                   <th className="p-3 border-b border-corporate-200">Building</th>
                   <th className="p-3 border-b border-corporate-200">Address</th>
-                  <th className="p-3 border-b border-corporate-200">Published size range</th>
+                  <th className="p-3 border-b border-corporate-200">Published inventory</th>
                 </tr>
               </thead>
               <tbody>
