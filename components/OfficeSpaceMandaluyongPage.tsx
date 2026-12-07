@@ -98,9 +98,8 @@ export const OfficeSpaceMandaluyongPage: React.FC<{ onBackHome: () => void }> = 
             </h2>
             <p className="text-base text-corporate-600 leading-relaxed">
               Facilities Inc leases offices in Summit One Tower (530 Shaw Blvd) and The Facilities Centre (548 Shaw
-              Blvd) on Shaw Boulevard, Mandaluyong. Asking rent is around ₱600 per sqm a month, negotiable, typically
-              ₱500–₱1,200 depending on the unit and lease terms. At ₱600, a 100 sqm office is about ₱60,000 a month in
-              base rent, before association dues and parking. Published units on this site span{' '}
+              Blvd) on Shaw Boulevard, Mandaluyong. {RENT_RATE_GUIDANCE} At ₱600 per sqm, a 100 sqm office is about
+              ₱60,000 a month in base rent, before association dues and parking. Published units on this site span{' '}
               {MANDALUYONG_ALL_PUBLISHED_SIZE_RANGE.rangeLabel}; units marked Available now run from{' '}
               {MANDALUYONG_AVAILABLE_SIZE_RANGE.rangeLabel}. See the units table below for each unit&apos;s size and
               status (rented units stay listed as Rented).
