@@ -1,7 +1,6 @@
 import { buildPlaceSchema, buildSchemaGraph, faqPageEntity } from '../seo-schemas';
 import { facilitiesOrgEntity } from './facilities-org';
 import { MANDALUYONG_SIZES_FAQ_ANSWER } from './inventory-facts.generated';
-import { RENT_RATE_FAQ_ANSWER_MANDALUYONG } from './rent-rates';
 
 const SITE_ORIGIN = 'https://facilitiesinc.netlify.app';
 
@@ -16,7 +15,7 @@ export const MANDALUYONG_OFFICE_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'How much does office space cost in Mandaluyong?',
-    a: `${RENT_RATE_FAQ_ANSWER_MANDALUYONG} See the office rental in Mandaluyong page for more pricing FAQs.`,
+    a: `Facilities Inc's offices on Shaw Boulevard, Mandaluyong, are asking around ₱600 per sqm per month, negotiable, and typically ₱500–₱1,200 per sqm depending on the unit and lease terms. At ₱600, a 100 sqm office is about ₱60,000 a month in base rent, before association dues and parking. Published unit cards show asking figures where available; enquire for a formal quotation. See the office rental in Mandaluyong page for more pricing FAQs.`,
   },
   {
     q: 'What office sizes are available in Mandaluyong through Facilities Inc?',
