@@ -5,6 +5,7 @@ import { Section } from './components/Section';
 import { BuildingListingSeoSections } from './components/BuildingListingSeoSections';
 import { OfficeSpaceMandaluyongPage } from './components/OfficeSpaceMandaluyongPage';
 import { OfficeSpaceShawBoulevardPage } from './components/OfficeSpaceShawBoulevardPage';
+import { ShawBoulevardOfficeBuildingsPage } from './components/ShawBoulevardOfficeBuildingsPage';
 import { OfficeSpaceNearOrtigasPage } from './components/OfficeSpaceNearOrtigasPage';
 import { OfficeRentalMandaluyongPage } from './components/OfficeRentalMandaluyongPage';
 import { Plus, Minus, Menu, X, Maximize2, Building2, ArrowLeft, ChevronDown, Check, Phone, Mail, MapPin, ChevronLeft, ChevronRight, FileText, BookOpen, HelpCircle, Send, ShieldCheck, Fingerprint, Gavel, Scale, AlertCircle } from 'lucide-react';
@@ -2044,6 +2045,15 @@ export default function App() {
               <>
                 <SEOHead {...getSEOMetadata('officeSpaceShawBoulevard')} />
                 <OfficeSpaceShawBoulevardPage onBackHome={() => navigate('/')} />
+              </>
+            }
+          />
+          <Route
+            path="/shaw-boulevard-office-buildings"
+            element={
+              <>
+                <SEOHead {...getSEOMetadata('shawBoulevardOfficeBuildings')} />
+                <ShawBoulevardOfficeBuildingsPage onBackHome={() => navigate('/')} />
               </>
             }
           />

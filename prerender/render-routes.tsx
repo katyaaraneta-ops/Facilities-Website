@@ -7,6 +7,7 @@ import { ListingPrerender, type PrerenderUnitRow } from './ListingPrerender';
 import { UnitPrerender } from './UnitPrerender';
 import { OfficeSpaceMandaluyongPage } from '../components/OfficeSpaceMandaluyongPage';
 import { OfficeSpaceShawBoulevardPage } from '../components/OfficeSpaceShawBoulevardPage';
+import { ShawBoulevardOfficeBuildingsPage } from '../components/ShawBoulevardOfficeBuildingsPage';
 import { OfficeSpaceNearOrtigasPage } from '../components/OfficeSpaceNearOrtigasPage';
 import { OfficeRentalMandaluyongPage } from '../components/OfficeRentalMandaluyongPage';
 import { NotFoundPage } from '../components/NotFoundPage';
@@ -108,6 +109,11 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
       '/office-space-shaw-boulevard',
       getSEOMetadata('officeSpaceShawBoulevard'),
       <OfficeSpaceShawBoulevardPage onBackHome={noop} />
+    ),
+    staticPage(
+      '/shaw-boulevard-office-buildings',
+      getSEOMetadata('shawBoulevardOfficeBuildings'),
+      <ShawBoulevardOfficeBuildingsPage onBackHome={noop} />
     ),
     staticPage(
       '/office-space-near-ortigas',

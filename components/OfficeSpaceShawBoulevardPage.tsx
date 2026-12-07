@@ -75,6 +75,14 @@ export const OfficeSpaceShawBoulevardPage: React.FC<{ onBackHome: () => void }> 
               </a>
             </article>
           </div>
+          <p className="text-lg text-corporate-600 leading-relaxed">
+            Comparing other towers along the corridor — Worldwide Corporate Center, Cityland Shaw Tower, One Shang
+            Central, Sun Plaza and others? See our{' '}
+            <a href="/shaw-boulevard-office-buildings" className={linkClass}>
+              Shaw Boulevard office buildings guide
+            </a>
+            .
+          </p>
         </section>
 
         <section className="space-y-4" aria-labelledby="why-shaw-heading">
