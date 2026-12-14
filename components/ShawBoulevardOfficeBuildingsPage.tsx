@@ -471,6 +471,11 @@ export const ShawBoulevardOfficeBuildingsPage: React.FC<{ onBackHome: () => void
               </a>
             </li>
             <li>
+              <a href="/office-rental-mandaluyong" className={linkClass}>
+                Office rental in Mandaluyong: pricing and FAQs
+              </a>
+            </li>
+            <li>
               <a href="/office-space-near-ortigas" className={linkClass}>
                 Office space near Ortigas
               </a>

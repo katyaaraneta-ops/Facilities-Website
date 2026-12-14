@@ -58,16 +58,18 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   },
 
   summitOne: {
-    title: 'Summit One Tower Office for Rent | 530 Shaw Blvd, Mandaluyong',
+    title: 'Summit One Tower, 530 Shaw Blvd, Mandaluyong | Office Units for Rent',
     description: SUMMIT_ONE_LISTING_DESCRIPTION,
     keywords: [
+      'Summit One Tower',
+      'Summit One Tower Mandaluyong',
       'Summit One Tower office for rent',
       'office space 530 Shaw Boulevard',
       'office near MRT Shaw',
       'commercial space Summit One',
       'Mandaluyong office units',
     ],
-    h1: 'Office Units for Rent in Summit One Tower, Shaw Boulevard',
+    h1: 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong: Office Units for Rent',
     canonicalUrl: `${SITE_ORIGIN}/units/summit-one`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,

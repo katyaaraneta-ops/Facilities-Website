@@ -1140,7 +1140,16 @@ const BlogIndexPage: React.FC = () => {
                     </time>
                   )}
                   <h2 className="text-2xl md:text-3xl font-serif text-corporate-900 group-hover:text-corporate-700 transition-colors">
-                    {post.title}
+                    <a
+                      href={'/blog/' + post.slug}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        navigate('/blog/' + post.slug);
+                      }}
+                    >
+                      {post.title}
+                    </a>
                   </h2>
                   {post.excerpt && (
                     <p className="text-lg text-corporate-600 leading-relaxed">{post.excerpt}</p>
@@ -1162,25 +1171,42 @@ const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const [post, setPost] = useState<BlogPost | null>(null);
   const [loading, setLoading] = useState(true);
+  // true only when Supabase answered and there is no published post for this slug.
+  const [notFound, setNotFound] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
     const fetchPost = async () => {
       if (!slug) return;
 
-      const { data, error } = await supabase
-        .from('blog_posts')
-        .select('*')
-        .eq('slug', slug)
-        .eq('is_published', true)
-        .single();
+      // Retry once on a transient error. A failed request must not redirect: the URL is
+      // valid and prerendered, and a JS redirect to /blog makes Google report "Page with redirect".
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const { data, error } = await supabase
+          .from('blog_posts')
+          .select('*')
+          .eq('slug', slug)
+          .eq('is_published', true)
+          .single();
 
-      if (error || !data) {
+        if (data && !error) {
+          setPost(data);
+          setNotFound(false);
+          setLoading(false);
+          return;
+        }
         console.error('Error fetching post:', error);
-        setPost(null);
-      } else {
-        setPost(data);
+        // PGRST116 = the query ran and returned no row (unpublished or unknown slug).
+        if (error?.code === 'PGRST116') {
+          setPost(null);
+          setNotFound(true);
+          setLoading(false);
+          return;
+        }
+        if (attempt === 0) await new Promise((resolve) => setTimeout(resolve, 1000));
       }
+      setPost(null);
+      setNotFound(false);
       setLoading(false);
     };
 
@@ -1197,8 +1223,21 @@ const BlogPostPage: React.FC = () => {
     );
   }
 
-  if (!post) {
+  if (!post && notFound) {
     return <Navigate to="/blog" />;
+  }
+
+  if (!post) {
+    return (
+      <div className="min-h-screen bg-white pt-20 pb-24">
+        <div className="max-w-3xl mx-auto px-6 pt-12 text-center space-y-4">
+          <p className="text-corporate-600">This article could not be loaded right now. Please refresh the page.</p>
+          <a href="/blog" className="text-corporate-900 font-medium underline decoration-corporate-300 underline-offset-4">
+            Back to the blog
+          </a>
+        </div>
+      </div>
+    );
   }
 
   const bodyMarkdown = normalizeBlogMarkdown(post.slug, post.content_markdown);
