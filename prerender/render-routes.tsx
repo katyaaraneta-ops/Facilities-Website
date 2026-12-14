@@ -125,7 +125,6 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
       getSEOMetadata('officeRentalMandaluyong'),
       <OfficeRentalMandaluyongPage onBackHome={noop} />
     ),
-    staticPage('/blog', getSEOMetadata('blogIndex'), <MotionlessBlogIndex />)
   );
 
   for (const key of ['summit-one', 'facilities-centre'] as const) {
@@ -197,6 +196,14 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
     routes.push({ path: `/blog/${post.slug}`, seo, bodyHtml });
   }
 
+  routes.push(
+    staticPage(
+      '/blog',
+      getSEOMetadata('blogIndex'),
+      <MotionlessBlogIndex posts={(posts || []).filter((p) => p.slug).map((p) => ({ slug: p.slug, title: p.title }))} />
+    )
+  );
+
   routes.push({
     path: '/404',
     seo: {
@@ -213,13 +220,19 @@ export async function collectPrerenderRoutes(): Promise<PrerenderRoute[]> {
   return routes;
 }
 
-const MotionlessBlogIndex: React.FC = () => (
+const MotionlessBlogIndex: React.FC<{ posts: { slug: string; title: string }[] }> = ({ posts }) => (
   <div className="min-h-screen bg-white pt-24 px-6 max-w-3xl mx-auto">
     <h1 className="text-4xl font-serif text-corporate-900 mb-6">Blog</h1>
     <p className="text-lg text-corporate-600 mb-8">
-      Insights on office leasing and commercial property in Mandaluyong. Posts load in the interactive site; use the
-      sitemap for individual article URLs.
+      Insights on office leasing and commercial property in Mandaluyong.
     </p>
+    <ul className="space-y-3 mb-8">
+      {posts.map((p) => (
+        <li key={p.slug}>
+          <a href={'/blog/' + p.slug}>{p.title}</a>
+        </li>
+      ))}
+    </ul>
     <a href="/office-space-mandaluyong">Office space in Mandaluyong</a>
   </div>
 );

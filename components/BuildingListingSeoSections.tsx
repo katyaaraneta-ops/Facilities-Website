@@ -104,6 +104,21 @@ export const BuildingListingSeoSections: React.FC<BuildingListingSeoSectionsProp
       </header>
 
       <div className="space-y-4">
+        <h3 className="text-lg font-bold text-corporate-900 uppercase tracking-widest">Address and building photo</h3>
+        <p className="text-lg text-corporate-600 leading-relaxed">
+          {isSummit
+            ? 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong City, Metro Manila.'
+            : 'The Facilities Centre, 548 Shaw Boulevard, Mandaluyong City, Metro Manila.'}
+        </p>
+        <img
+          src={isSummit ? '/images/summit-one-tower.png' : '/images/facilities-centre.png'}
+          alt={isSummit ? 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong' : 'The Facilities Centre, 548 Shaw Boulevard, Mandaluyong'}
+          loading="lazy"
+          className="w-full rounded-xl"
+        />
+      </div>
+
+      <div className="space-y-4">
         <h3 className="text-lg font-bold text-corporate-900 uppercase tracking-widest">{locationTitle}</h3>
         <ul className="list-disc pl-5 space-y-3 text-lg text-corporate-600 leading-relaxed">
           {(isSummit ? summitLocationPoints : facilitiesLocationPoints).map((item) => (
@@ -146,6 +161,16 @@ export const BuildingListingSeoSections: React.FC<BuildingListingSeoSectionsProp
           <li>
             <a href="/#projects" className={linkClass}>
               Browse all office buildings on the overview
+            </a>
+          </li>
+          <li>
+            <a href="/blog/summit-one-vs-facilities-centre" className={linkClass}>
+              Summit One Tower vs The Facilities Centre: compare both buildings
+            </a>
+          </li>
+          <li>
+            <a href="/office-rental-mandaluyong" className={linkClass}>
+              Office rental in Mandaluyong: pricing and FAQs
             </a>
           </li>
           <li>
