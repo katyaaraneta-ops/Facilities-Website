@@ -226,7 +226,7 @@ export const FACILITIES_CENTRE_INVENTORY_SUMMARY: BuildingInventorySummary = ${J
 export const MANDALUYONG_SIZES_FAQ_ANSWER = ${JSON.stringify(sizesFaqAnswer)};
 
 export const SUMMIT_ONE_LISTING_DESCRIPTION =
-  ${JSON.stringify(`Office units in Summit One Tower, 530 Shaw Blvd, Mandaluyong. Published listings from approximately ${summitRange}. Near MRT Shaw Station. View current units with Facilities Inc.`)};
+  ${JSON.stringify(`Office units and photos at Summit One Tower, 530 Shaw Boulevard, Mandaluyong City 1552. Published listings from approximately ${summitRange}. Near MRT Shaw Station. View current units with Facilities Inc.`)};
 
 export const FACILITIES_CENTRE_LISTING_DESCRIPTION =
   ${JSON.stringify(`Office space at The Facilities Centre, 548 Shaw Boulevard, Mandaluyong City. Published listings from approximately ${fcRange}. Restroom included, 24/7 security, PEZA-accredited building. Inquire with Facilities Inc.`)};

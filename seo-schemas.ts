@@ -68,6 +68,7 @@ export function buildPlaceSchema(input: {
   description: string;
   telephone?: string;
   alternateName?: string;
+  postalCode?: string;
   minSqm?: number;
   maxSqm?: number;
 }): Record<string, unknown> {
@@ -91,6 +92,7 @@ export function buildPlaceSchema(input: {
     address: {
       '@type': 'PostalAddress',
       streetAddress: input.streetAddress,
+      ...(input.postalCode ? { postalCode: input.postalCode } : {}),
       addressLocality: 'Mandaluyong City',
       addressRegion: 'Metro Manila',
       addressCountry: 'PH',
@@ -120,6 +122,7 @@ export function buildBuildingListingSchema(input: {
     url: input.url,
     description: input.description,
     telephone: '+639335383815',
+    postalCode: input.buildingKey === 'summit-one' ? '1552' : undefined,
     minSqm: sizeRange.minSqm,
     maxSqm: sizeRange.maxSqm,
   });

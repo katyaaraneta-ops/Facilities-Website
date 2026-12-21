@@ -30,6 +30,11 @@ export const ListingPrerender: React.FC<{
         </a>
       </nav>
       <h1 className="text-3xl md:text-4xl font-serif text-corporate-900 tracking-tight mb-6">{seo.h1}</h1>
+      {buildingKey === 'summit-one' ? (
+        <p className="text-base text-corporate-600 mb-4">
+          530 Shaw Boulevard, Mandaluyong City, Metro Manila 1552
+        </p>
+      ) : null}
       <p className="text-corporate-600 mb-10">
         {units.length} published unit{units.length === 1 ? '' : 's'} in our inventory (availability may change).
       </p>

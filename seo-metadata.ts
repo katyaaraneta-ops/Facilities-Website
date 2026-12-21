@@ -10,10 +10,7 @@ import { NEAR_ORTIGAS_OFFICE_FAQS } from './content/ortigas-office-faqs';
 import { OFFICE_RENTAL_MANDALUYONG_FAQS } from './content/office-rental-faqs';
 import { SHAW_BOULEVARD_OFFICE_FAQS } from './content/shaw-boulevard-faqs';
 import { SHAW_BOULEVARD_BUILDINGS_FAQS } from './content/shaw-boulevard-buildings-faqs';
-import {
-  FACILITIES_CENTRE_LISTING_DESCRIPTION,
-  SUMMIT_ONE_LISTING_DESCRIPTION,
-} from './content/inventory-facts.generated';
+import { FACILITIES_CENTRE_LISTING_DESCRIPTION } from './content/inventory-facts.generated';
 import { RENT_RATE_META_SNIPPET } from './content/rent-rates';
 import {
   buildBlogIndexSchema,
@@ -58,10 +55,13 @@ export const seoMetadata: Record<string, SEOMetadata> = {
   },
 
   summitOne: {
-    title: 'Summit One Tower, 530 Shaw Blvd, Mandaluyong | Office Units for Rent',
-    description: SUMMIT_ONE_LISTING_DESCRIPTION,
+    title: 'Summit One Tower, 530 Shaw Blvd Mandaluyong — Office Units & Photos',
+    description:
+      'Office units and photos at Summit One Tower, 530 Shaw Boulevard, Mandaluyong City 1552. Published listings approx. 30–236 sqm near MRT Shaw. View availability with Facilities Inc.',
     keywords: [
       'Summit One Tower',
+      '530 Shaw Boulevard Mandaluyong City',
+      'Summit One Tower zip code',
       'Summit One Tower Mandaluyong',
       'Summit One Tower office for rent',
       'office space 530 Shaw Boulevard',
@@ -69,7 +69,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
       'commercial space Summit One',
       'Mandaluyong office units',
     ],
-    h1: 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong: Office Units for Rent',
+    h1: 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong — Office Units & Photos',
     canonicalUrl: `${SITE_ORIGIN}/units/summit-one`,
     ogType: 'website',
     ogImage: `${SITE_ORIGIN}/images/summit-one-tower.png`,
@@ -79,7 +79,7 @@ export const seoMetadata: Record<string, SEOMetadata> = {
       streetAddress: '530 Shaw Boulevard',
       url: `${SITE_ORIGIN}/units/summit-one`,
       description:
-        'Commercial office tower at 530 Shaw Boulevard, Mandaluyong City — office units for lease through Facilities Inc, near MRT Shaw Station.',
+        'Commercial office tower at 530 Shaw Boulevard, Mandaluyong City 1552 — office units for lease through Facilities Inc, near MRT Shaw Station.',
       faqs: SUMMIT_BUILDING_FAQS,
     }),
   },
