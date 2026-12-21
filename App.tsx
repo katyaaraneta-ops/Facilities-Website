@@ -748,6 +748,11 @@ const ListingPage: React.FC<{
         <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-8 border-b border-corporate-100 pb-6">
           <div className="space-y-2">
             <h1 className="text-3xl md:text-4xl font-serif text-corporate-900 tracking-tight">{pageH1}</h1>
+            {isSummitOne ? (
+              <p className="text-base text-corporate-600">
+                530 Shaw Boulevard, Mandaluyong City, Metro Manila 1552
+              </p>
+            ) : null}
             <p className="text-corporate-500">
               We found <span className="font-semibold text-corporate-900">{units.length}</span> units in our database. Click on the image below for details.
             </p>

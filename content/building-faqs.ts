@@ -3,7 +3,11 @@
 export const SUMMIT_BUILDING_FAQS: { q: string; a: string }[] = [
   {
     q: 'Where is Summit One located?',
-    a: 'Summit One Tower is at 530 Shaw Boulevard, Mandaluyong City, Metro Manila — the address we publish across this site and our contact details.',
+    a: 'Summit One Tower is at 530 Shaw Boulevard, Mandaluyong City, Metro Manila 1552 — the address and postal code we publish across this site and our contact details.',
+  },
+  {
+    q: 'What is the zip code for Summit One Tower?',
+    a: 'The postal code for Summit One Tower at 530 Shaw Boulevard, Mandaluyong City is 1552 — consistent with our published Facilities Inc. contact address on Shaw Boulevard.',
   },
   {
     q: 'Is Summit One suitable for small and mid-sized teams?',

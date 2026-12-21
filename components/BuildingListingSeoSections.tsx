@@ -107,7 +107,7 @@ export const BuildingListingSeoSections: React.FC<BuildingListingSeoSectionsProp
         <h3 className="text-lg font-bold text-corporate-900 uppercase tracking-widest">Address and building photo</h3>
         <p className="text-lg text-corporate-600 leading-relaxed">
           {isSummit
-            ? 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong City, Metro Manila.'
+            ? 'Summit One Tower, 530 Shaw Boulevard, Mandaluyong City, Metro Manila 1552.'
             : 'The Facilities Centre, 548 Shaw Boulevard, Mandaluyong City, Metro Manila.'}
         </p>
         <img
